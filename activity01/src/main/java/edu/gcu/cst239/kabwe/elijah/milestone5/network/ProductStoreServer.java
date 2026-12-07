@@ -1,80 +1,63 @@
 package edu.gcu.cst239.kabwe.elijah.milestone5.network;
 
-import edu.gcu.cst239.kabwe.elijah.lab1.milestone_app.services.InventoryManager;
-import edu.gcu.cst239.kabwe.elijah.lab1.milestone_app.services.InventoryService;
-import edu.gcu.cst239.kabwe.elijah.milestone5.service.ProductCommandService;
-
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.Objects;
+
+import edu.gcu.cst239.kabwe.elijah.lab1.milestone_app.services.InventoryManager;
+import edu.gcu.cst239.kabwe.elijah.lab1.milestone_app.services.InventoryService;
 
 /**
- * Single-client synchronous TCP server that exposes Product Store inventory
- * commands and returns JSON responses.
+ * Accepts Product Store clients and delegates each connection to its own worker thread.
  */
 public class ProductStoreServer {
     private static final int DEFAULT_PORT = 5050;
+    private static final String STUDENT_NAME = "Elijah Kabwe";
+
     private final int port;
-    private final ProductCommandService commandService;
+    private final InventoryService inventoryService;
 
     /**
-     * Constructs a ProductStoreServer listening on the specified port.
+     * Creates a server with the shared inventory used by all client workers.
      *
-     * @param port           the TCP port to bind
-     * @param commandService the command service handling client requests
+     * @param port TCP port on which to accept clients
+     * @param inventoryService shared inventory service for every client session
      */
-    public ProductStoreServer(int port, ProductCommandService commandService) {
+    public ProductStoreServer(int port, InventoryService inventoryService) {
         this.port = port;
-        this.commandService = commandService;
+        this.inventoryService = Objects.requireNonNull(inventoryService, "inventoryService");
     }
 
     /**
-     * Starts the server loop, accepting and processing one client at a time.
+     * Accepts client sockets and starts a worker thread for each connection.
      *
-     * @throws IOException if the server socket fails to bind or accept
+     * @throws IOException if the server socket cannot bind or accept connections
      */
     public void start() throws IOException {
-        try (ServerSocket serverSocket = new ServerSocket(port)) {
-            System.out.println("ProductStoreServer listening on port " + port);
-            while (true) {
-                try (Socket clientSocket = serverSocket.accept()) {
-                    System.out.println("Client connected: " + clientSocket.getRemoteSocketAddress());
-                    handleClient(clientSocket);
-                    System.out.println("Client disconnected.");
-                } catch (IOException e) {
-                    System.err.println("Client connection error: " + e.getMessage());
-                }
-            }
-        }
-    }
+        System.out.println("ProductStoreServer - " + STUDENT_NAME);
+        System.out.println("Listening on port " + port);
 
-    private void handleClient(Socket clientSocket) throws IOException {
-        try (BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-             PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true)) {
-            String line;
-            while ((line = in.readLine()) != null) {
-                if (".".equals(line.trim())) {
-                    break;
-                }
-                String response = commandService.processMessage(line);
-                out.println(response);
+        try (ServerSocket serverSocket = new ServerSocket(port)) {
+            while (true) {
+                Socket clientSocket = serverSocket.accept();
+                Thread workerThread = new Thread(
+                        new ProductStoreServerWorker(clientSocket, inventoryService),
+                        "product-store-client-" + clientSocket.getPort());
+                workerThread.start();
             }
         }
     }
 
     /**
-     * Entry point for the ProductStoreServer executable JAR.
+     * Starts the server with the default port or an optional first-argument port.
      *
-     * @param args optional command-line port argument
+     * @param args optional port argument
      * @throws IOException if the server cannot start
      */
     public static void main(String[] args) throws IOException {
         int port = args.length > 0 ? Integer.parseInt(args[0]) : DEFAULT_PORT;
         InventoryService inventoryService = new InventoryManager();
-        ProductCommandService commandService = new ProductCommandService(inventoryService);
-        new ProductStoreServer(port, commandService).start();
+        new ProductStoreServer(port, inventoryService).start();
     }
 }

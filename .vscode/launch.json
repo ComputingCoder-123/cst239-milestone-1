@@ -2,6 +2,27 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "type": "java",
+      "name": "ProductStoreServer",
+      "request": "launch",
+      "mainClass": "edu.gcu.cst239.kabwe.elijah.milestone5.network.ProductStoreServer",
+      "projectName": "activity01"
+    },
+    {
+      "type": "java",
+      "name": "ProductStoreClient",
+      "request": "launch",
+      "mainClass": "edu.gcu.cst239.kabwe.elijah.milestone5.network.ProductStoreClient",
+      "projectName": "activity01"
+    },
+    {
+      "type": "java",
+      "name": "StartupRunner",
+      "request": "launch",
+      "mainClass": "edu.gcu.cst239.kabwe.elijah.lab1.milestone_app.StartupRunner",
+      "projectName": "activity01"
+    },
+    {
       "name": "C/C++ Runner: Debug Session",
       "type": "cppdbg",
       "request": "launch",

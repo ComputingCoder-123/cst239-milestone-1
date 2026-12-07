@@ -44,13 +44,13 @@ public class InventoryManager implements InventoryService {
 
     /** {@inheritDoc} */
     @Override
-    public List<InventoryItem> getAllInventoryItems() {
+    public synchronized List<InventoryItem> getAllInventoryItems() {
         return List.copyOf(inventory); 
     }
 
     /** {@inheritDoc} */
     @Override
-    public InventoryItem getInventoryItemByProductId(int id) {
+    public synchronized InventoryItem getInventoryItemByProductId(int id) {
         return inventory.stream()
                 .filter(i -> i.getProduct().getId() == id)
                 .findFirst()
@@ -59,7 +59,7 @@ public class InventoryManager implements InventoryService {
 
     /** {@inheritDoc} */
     @Override
-    public List<Product> searchProductsByName(String term) {
+    public synchronized List<Product> searchProductsByName(String term) {
         String searchTerm = Objects.requireNonNull(term, "term").toLowerCase(Locale.ROOT);
         return inventory.stream()
                 .filter(i -> i.getProduct().getName().toLowerCase(Locale.ROOT).contains(searchTerm))
@@ -69,7 +69,7 @@ public class InventoryManager implements InventoryService {
 
     /** {@inheritDoc} */
     @Override
-    public List<Product> searchProductsByDescription(String term) {
+    public synchronized List<Product> searchProductsByDescription(String term) {
         String searchTerm = Objects.requireNonNull(term, "term").toLowerCase(Locale.ROOT);
         return inventory.stream()
                 .filter(i -> i.getProduct().getDescription().toLowerCase(Locale.ROOT).contains(searchTerm))
@@ -79,7 +79,7 @@ public class InventoryManager implements InventoryService {
 
     /** {@inheritDoc} */
     @Override
-    public void addInventoryItem(InventoryItem item) {
+    public synchronized void addInventoryItem(InventoryItem item) {
         InventoryItem itemToAdd = Objects.requireNonNull(item, "item");
         if (getInventoryItemByProductId(itemToAdd.getProduct().getId()) != null) {
             throw new IllegalArgumentException("Product ID already exists: " + itemToAdd.getProduct().getId());
@@ -89,7 +89,7 @@ public class InventoryManager implements InventoryService {
 
     /** {@inheritDoc} */
     @Override
-    public void updateProduct(Product product) {
+    public synchronized void updateProduct(Product product) {
         Objects.requireNonNull(product, "product");
         InventoryItem existing = getInventoryItemByProductId(product.getId());
         if (existing != null) {
@@ -99,7 +99,7 @@ public class InventoryManager implements InventoryService {
 
     /** {@inheritDoc} */
     @Override
-    public void updateQuantity(int productId, int newQuantity) {
+    public synchronized void updateQuantity(int productId, int newQuantity) {
         if (newQuantity < 0) {
             throw new IllegalArgumentException("Quantity cannot be negative");
         }
@@ -116,13 +116,13 @@ public class InventoryManager implements InventoryService {
 
     /** {@inheritDoc} */
     @Override
-    public void removeProductById(int productId) {
+    public synchronized void removeProductById(int productId) {
         inventory.removeIf(i -> i.getProduct().getId() == productId);
     }
 
     /** {@inheritDoc} */
     @Override
-    public List<InventoryItem> getInventoryItemsSortedByNameAscending() {
+    public synchronized List<InventoryItem> getInventoryItemsSortedByNameAscending() {
         return inventory.stream()
                 .sorted(Comparator.comparing(item -> item.getProduct().getName(), String.CASE_INSENSITIVE_ORDER))
                 .toList();
@@ -130,7 +130,7 @@ public class InventoryManager implements InventoryService {
 
     /** {@inheritDoc} */
     @Override
-    public List<InventoryItem> getInventoryItemsSortedByPriceAscending() {
+    public synchronized List<InventoryItem> getInventoryItemsSortedByPriceAscending() {
         return inventory.stream()
                 .sorted(Comparator.comparingDouble(item -> item.getProduct().getPrice()))
                 .toList();
@@ -138,7 +138,7 @@ public class InventoryManager implements InventoryService {
 
     /** {@inheritDoc} */
     @Override
-    public List<InventoryItem> getInventoryItemsSortedByNameDescending() {
+    public synchronized List<InventoryItem> getInventoryItemsSortedByNameDescending() {
         return inventory.stream()
                 .sorted(Comparator.comparing(
                         (InventoryItem item) -> item.getProduct().getName(),

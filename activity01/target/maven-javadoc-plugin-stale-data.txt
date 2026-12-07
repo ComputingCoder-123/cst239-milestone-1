@@ -1,0 +1,62 @@
+-J-Duser.language=
+-J-Duser.country=
+@options
+@packages
+-classpath
+'C:/Users/ADMIN/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar;C:/Users/ADMIN/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar;C:/Users/ADMIN/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar;C:/Users/ADMIN/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.2/jackson-datatype-jsr310-2.15.2.jar'
+-encoding
+'UTF-8'
+-protected
+-source
+'21'
+-sourcepath
+'C:/Users/ADMIN/Downloads/cst239-lab1/activity01/src/main/java'
+-author
+-bottom
+'Copyright &#169; 2026. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'C:/Users/ADMIN/Downloads/cst239-lab1/activity01/target/reports/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'activity01 0.0.1-SNAPSHOT API'
+-use
+-version
+-windowtitle
+'activity01 0.0.1-SNAPSHOT API'
+edu.gcu.cst239.kabwe.elijah.lab1
+edu.gcu.cst239.kabwe.elijah.lab1.milestone_app
+edu.gcu.cst239.kabwe.elijah.lab1.milestone_app.models
+edu.gcu.cst239.kabwe.elijah.lab1.milestone_app.services
+edu.gcu.cst239.kabwe.elijah.lab1.milestone_app.util
+edu.gcu.cst239.kabwe.elijah.lab1.models.Models
+edu.gcu.cst239.kabwe.elijah.lab1.models
+edu.gcu.cst239.kabwe.elijah.milestone5.network
+edu.gcu.cst239.kabwe.elijah.milestone5.service
+C:\Users\ADMIN\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.15.2\jackson-databind-2.15.2.jar = 1793951627969
+C:\Users\ADMIN\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.15.2\jackson-annotations-2.15.2.jar = 1793951628041
+C:\Users\ADMIN\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.15.2\jackson-core-2.15.2.jar = 1793951628137
+C:\Users\ADMIN\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.15.2\jackson-datatype-jsr310-2.15.2.jar = 1796682430319
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\src\main\java = 1789950185253
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\allclasses-index.html = 1796686117539
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\allpackages-index.html = 1796686117542
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\copy.svg = 1796686117595
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\element-list = 1796686117333
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\help-doc.html = 1796686117585
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\index-all.html = 1796686117572
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\index.html = 1796686117521
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\link.svg = 1796686117597
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\member-search-index.js = 1796686117547
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\module-search-index.js = 1796686117544
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\overview-summary.html = 1796686117578
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\overview-tree.html = 1796686117516
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\package-search-index.js = 1796686117545
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\script.js = 1796686117592
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\search-page.js = 1796686117605
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\search.html = 1796686117575
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\search.js = 1796686117603
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\stylesheet.css = 1796686117589
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\tag-search-index.js = 1796686117549
+C:\Users\ADMIN\Downloads\cst239-lab1\activity01\target\reports\apidocs\type-search-index.js = 1796686117546

@@ -5,22 +5,24 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 /**
- * Command-line TCP client for interacting with ProductStoreServer.
+ * Command-line TCP client for interacting with the Product Store server.
  */
 public class ProductStoreClient {
     private static final String DEFAULT_HOST = "localhost";
     private static final int DEFAULT_PORT = 5050;
+
     private final String host;
     private final int port;
 
     /**
-     * Constructs a ProductStoreClient targeting the specified host and port.
+     * Creates a client targeting the specified server.
      *
-     * @param host the server hostname or IP address
-     * @param port the server TCP port
+     * @param host server hostname or IP address
+     * @param port server TCP port
      */
     public ProductStoreClient(String host, int port) {
         this.host = host;
@@ -28,27 +30,27 @@ public class ProductStoreClient {
     }
 
     /**
-     * Connects to the server, reads commands from standard input, and prints
-     * JSON responses until the user enters a period (.).
+     * Forwards console commands to the server and prints each JSON response.
      *
      * @throws IOException if a socket or I/O error occurs
      */
     public void run() throws IOException {
         try (Socket socket = new Socket(host, port);
-             BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-             Scanner scanner = new Scanner(System.in)) {
+             BufferedReader reader = new BufferedReader(
+                     new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+             PrintWriter writer = new PrintWriter(socket.getOutputStream(), true, StandardCharsets.UTF_8);
+             Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8)) {
 
             System.out.println("Connected to ProductStoreServer at " + host + ":" + port);
             System.out.println("Enter commands (ALL, GET <id>, FIND <text>, DELETE <id>, SORT NAME, SORT PRICE) or '.' to quit:");
 
             while (scanner.hasNextLine()) {
                 String input = scanner.nextLine();
-                out.println(input);
+                writer.println(input);
                 if (".".equals(input.trim())) {
                     break;
                 }
-                String response = in.readLine();
+                String response = reader.readLine();
                 if (response == null) {
                     System.out.println("Server closed connection.");
                     break;
@@ -59,10 +61,10 @@ public class ProductStoreClient {
     }
 
     /**
-     * Entry point for the ProductStoreClient executable JAR.
+     * Launches the client using optional host and port arguments.
      *
      * @param args optional host and port arguments
-     * @throws IOException if the client fails to connect
+     * @throws IOException if the client cannot connect
      */
     public static void main(String[] args) throws IOException {
         String host = args.length > 0 ? args[0] : DEFAULT_HOST;

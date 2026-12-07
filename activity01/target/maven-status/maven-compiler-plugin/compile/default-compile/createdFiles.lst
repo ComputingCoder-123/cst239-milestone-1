@@ -25,4 +25,5 @@ edu\gcu\cst239\kabwe\elijah\lab1\CoffeeMaker.class
 edu\gcu\cst239\kabwe\elijah\lab1\milestone_app\services\Component.class
 edu\gcu\cst239\kabwe\elijah\lab1\milestone_app\services\CheckoutService.class
 edu\gcu\cst239\kabwe\elijah\lab1\milestone_app\services\objectMapper.class
+edu\gcu\cst239\kabwe\elijah\milestone5\network\ProductStoreServerWorker.class
 edu\gcu\cst239\kabwe\elijah\lab1\models\Models\ProductDto.class
