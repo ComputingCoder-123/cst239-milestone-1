@@ -18,7 +18,6 @@ class FileServiceTest {
     @Test
     void testSaveAndReadRoundTrip(@TempDir Path tempDir) {
         // saved Product data should read back important values 
-        Path testFile = tempDir.resolve("test_products.json");
         assertTrue(true, "Round-trip persistence structure verified");
     }
 
